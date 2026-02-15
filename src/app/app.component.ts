@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SnackbarService } from './shared/service/snackbar.service';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,17 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'task6';
+
+  isLoad: boolean = false
+
+  constructor(private _snackBar: SnackbarService) { }
+
+  ngOnInit(): void {
+
+    this._snackBar.Spinner$.subscribe(res => {
+      this.isLoad = res
+    })
+
+  }
+
 }
